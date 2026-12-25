@@ -1,30 +1,61 @@
 # BloodBuddy
 
-BloodBuddy is a React and Vite prototype for coordinating emergency blood-donor requests. The implementation is currently on the repository's existing [`master` branch](https://github.com/adithya6845/bloodbuddy---CodeX5/tree/master); the default `main` branch contains documentation only. The commands below apply after switching to `master`.
+BloodBuddy is a React and Vite browser prototype for coordinating emergency blood-donor requests. The app implementation is currently on the repository's `master` branch; the default `main` branch contains this documentation and repository metadata. The app is intended for demonstrations with fictional data, not for real medical or emergency use.
 
-## What the app does
+## Verified features
 
 The `master` implementation provides:
 
-- Local sign-up and login using a name, Indian mobile number, password, blood type, age, and address details.
-- Browser geolocation for a user's location.
-- An SOS request using the signed-in user's blood type.
-- A list of active requests within 10 km for which the signed-in user's blood type is considered compatible by the app. Donors can accept a request and call the requester; request owners can see accepted donors and call them.
-- Browser-local persistence for user and request data.
+- Sign-up and login using a name, Indian mobile number, password, blood type, age, and address details.
+- Browser geolocation with validation for an India-like coordinate range and a Bangalore-area demo fallback.
+- SOS blood requests using the signed-in user's blood type and location.
+- Nearby active-request filtering within 10 km using the app's blood-type compatibility table.
+- Donor acceptance and phone links for requesters and donors.
+- Browser-local persistence for users, requests, and the current session.
 
-This is a front-end prototype, not a connected donor network: its data is stored in the current browser's `localStorage`, with no server or cross-device synchronization. A request created in one person's browser is not sent to other users. The app also stores account details, including passwords, in browser storage. Use only fictional/test data; do not enter real passwords or personal or medical information.
+These features are implemented entirely in the browser. Data created in one browser is not synchronized with other users or devices.
+
+## Tech stack
+
+- React 19
+- Vite 7
+- JavaScript and JSX
+- `lucide-react` icons
+- Browser Geolocation API and `localStorage`
+- ESLint 9
+
+## Project structure (`master`)
+
+```text
+.
+├── .github/workflows/deploy.yml  # GitHub Pages workflow
+├── index.html                    # Vite HTML entry point
+├── package.json                  # Scripts and dependencies
+├── package-lock.json             # Locked npm dependency tree
+├── public/                       # Static public assets
+├── src/
+│   ├── App.jsx                   # Auth, dashboard, SOS, and request UI/logic
+│   ├── storage.js                # localStorage wrapper exposed as window.storage
+│   ├── main.jsx                  # React application entry point
+│   ├── App.css                   # App stylesheet
+│   ├── index.css                 # Global stylesheet
+│   └── assets/                   # Bundled assets
+├── vite.config.js                # Vite configuration
+├── eslint.config.js              # ESLint configuration
+└── netlify.toml                  # Netlify build configuration
+```
 
 ## Requirements
 
-- Node.js `^20.19.0` or `>=22.12.0` (the Vite engine requirement recorded in `package-lock.json`).
-- npm.
-- A modern browser. Sign-up requests location permission; browser geolocation generally requires a secure context (localhost is suitable for local development).
+- Node.js `^20.19.0` or `>=22.12.0` (required by the current Vite dependency tree)
+- npm
+- A modern browser
 
-No environment variables are defined by the source or package configuration.
+The app requests location permission during sign-up. Browser geolocation normally requires a secure context; `localhost` is suitable for local development. No environment variables are defined by the source or package configuration.
 
-## Get the app running
+## Run locally
 
-From a fresh clone, switch to the branch containing the app before installing dependencies:
+Because the app is on `master`, fetch and switch branches first:
 
 ```sh
 git fetch origin
@@ -33,21 +64,24 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The app's main entry point is `src/main.jsx`; the interface and application logic are in `src/App.jsx`, and `src/storage.js` wraps `localStorage`.
-
-To create and preview a production build:
+Open the local URL printed by Vite. The available scripts are:
 
 ```sh
-npm run build
-npm run preview
+npm run build    # create a production build in dist/
+npm run preview  # preview the production build locally
+npm run lint     # run ESLint
 ```
 
-## Checks
+## Deployment
 
-There is no automated test script or test suite in the `master` branch. `npm run lint` is configured, but currently reports three errors and one warning in `src/App.jsx`: two unused `error` catch bindings, an unused `requestId` in the decline handler, and a missing-dependency warning for a React effect. In particular, the current decline handler only displays an alert and does not change request state.
+`master` includes a GitHub Pages workflow at `.github/workflows/deploy.yml` that runs on pushes to `master`, and `vite.config.js` uses relative asset paths. The workflow currently selects Node.js 18, while the current Vite dependency requires Node.js 20.19+ or 22.12+, so the deployment configuration should be updated before relying on it. `netlify.toml` is also present for Netlify configuration, and `package.json` includes a `deploy:netlify` script.
 
-During this review, `npm run build` completed successfully on Node.js 22.23.4; `npm run lint` failed with the issues above.
+## Checks and status
 
-## Deployment status
+A production build was verified with `npm run build`. `npm run lint` currently reports three errors and one warning in `src/App.jsx` (unused catch bindings, an unused decline-handler parameter, and a React effect dependency warning). There is no automated test suite in the repository.
 
-The `master` branch contains a GitHub Pages workflow triggered by pushes to `master`. It configures Node.js 18, while the current Vite lockfile requires Node.js `^20.19.0` or `>=22.12.0`; therefore, the workflow's configured runtime is incompatible with the current Vite version. Deployment was not validated. The `main` default branch has no app source, package manifest, or deployment workflow.
+This is a prototype rather than a production donor network. It has no backend, notifications, cross-device synchronization, identity verification, secure authentication, or medical-data protections. It stores account details—including plaintext passwords—in browser storage. Use only fictional/test data.
+
+## Screenshots
+
+No screenshots are included in the repository.
