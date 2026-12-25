@@ -1,70 +1,53 @@
-# bloodbuddy---CodeX5
+# BloodBuddy
 
+BloodBuddy is a React and Vite prototype for coordinating emergency blood-donor requests. The implementation is currently on the repository's existing [`master` branch](https://github.com/adithya6845/bloodbuddy---CodeX5/tree/master); the default `main` branch contains documentation only. The commands below apply after switching to `master`.
 
+## What the app does
 
-> The repository currently contains only a placeholder README. No application implementation or project description is available to verify.
-> 
+The `master` implementation provides:
 
+- Local sign-up and login using a name, Indian mobile number, password, blood type, age, and address details.
+- Browser geolocation for a user's location.
+- An SOS request using the signed-in user's blood type.
+- A list of active requests within 10 km for which the signed-in user's blood type is considered compatible by the app. Donors can accept a request and call the requester; request owners can see accepted donors and call them.
+- Browser-local persistence for user and request data.
 
-## Purpose
+This is a front-end prototype, not a connected donor network: its data is stored in the current browser's `localStorage`, with no server or cross-device synchronization. A request created in one person's browser is not sent to other users. The app also stores account details, including passwords, in browser storage. Use only fictional/test data; do not enter real passwords or personal or medical information.
 
+## Requirements
 
+- Node.js `^20.19.0` or `>=22.12.0` (the Vite engine requirement recorded in `package-lock.json`).
+- npm.
+- A modern browser. Sign-up requests location permission; browser geolocation generally requires a secure context (localhost is suitable for local development).
 
-The repository is named `bloodbuddy---CodeX5`, but its purpose and intended user workflow cannot be confirmed from the files currently committed to `main`.
+No environment variables are defined by the source or package configuration.
 
+## Get the app running
 
+From a fresh clone, switch to the branch containing the app before installing dependencies:
 
-## Current repository status
+```sh
+git fetch origin
+git switch --track origin/master
+npm ci
+npm run dev
+```
 
+Open the local URL printed by Vite. The app's main entry point is `src/main.jsx`; the interface and application logic are in `src/App.jsx`, and `src/storage.js` wraps `localStorage`.
 
+To create and preview a production build:
 
-The `main` branch currently contains only [`README.md`](https://github.com/adithya6845/bloodbuddy---CodeX5/blob/main/README.md). There are no source files, manifests, lockfiles, configuration files, tests, workflows, `.gitignore`, or license files in the repository tree.
+```sh
+npm run build
+npm run preview
+```
 
+## Checks
 
+There is no automated test script or test suite in the `master` branch. `npm run lint` is configured, but currently reports three errors and one warning in `src/App.jsx`: two unused `error` catch bindings, an unused `requestId` in the decline handler, and a missing-dependency warning for a React effect. In particular, the current decline handler only displays an alert and does not change request state.
 
-As a result, no application features, technology stack, prerequisites, environment variables, or local development commands can be documented accurately yet.
+During this review, `npm run build` completed successfully on Node.js 22.23.4; `npm run lint` failed with the issues above.
 
+## Deployment status
 
-
-## Development
-
-
-
-No install, run, build, or test command is currently verifiable because the repository does not contain an application manifest or source entry point.
-
-
-
-When implementation files are added, document the required runtime version, dependency installation command, environment variables, development command, production build command, and test command here.
-
-
-
-## Deployment
-
-
-
-GitHub records a Vercel production deployment for the repository. The configured project homepage is:
-
-
-
-- [BloodBuddy deployment](https://bloodbuddy-code-x5.vercel.app)
-- 
-
-
-The deployment page did not return readable content during review, so the deployed application's features and runtime behavior are not asserted here.
-
-
-
-## License
-
-
-
-No license is declared in the repository metadata, and no `LICENSE` file is present. Add an explicit license before redistributing the project under open-source terms.
-
-
-
-## Project context
-
-
-
-The repository history currently shows a single initial commit. The available files do not establish whether this is a demo, course project, or hackathon submission.
-
+The `master` branch contains a GitHub Pages workflow triggered by pushes to `master`. It configures Node.js 18, while the current Vite lockfile requires Node.js `^20.19.0` or `>=22.12.0`; therefore, the workflow's configured runtime is incompatible with the current Vite version. Deployment was not validated. The `main` default branch has no app source, package manifest, or deployment workflow.
